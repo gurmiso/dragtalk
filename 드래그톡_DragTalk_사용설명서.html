@@ -47,7 +47,29 @@
   .feat-box strong { display: block; font-size: 12.5px; color: #831843; margin-bottom: 2px; }
   .feat-box span { font-size: 11.5px; color: #704258; }
 
-  .footer { text-align: center; font-size: 11.5px; color: #9d5c7a; margin-top: 10px; }
+  /* 하단 광고 슬롯 영역 (다운로드 버튼과 48px 이상 여백 확보, 광고 삽입 시 display:block 전환) */
+  .ad-zone { margin-top: 48px; margin-bottom: 14px; text-align: center; }
+  .ad-label { display: inline-block; font-size: 10px; font-weight: 700; color: #b87a96; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px; }
+  .ad-box { background: #fff; border: 1px dashed #f9a8d4; border-radius: 14px; padding: 12px; min-height: 90px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+  /* 푸터 법적 고지 미니 링크 바 */
+  .footer { text-align: center; font-size: 11.5px; color: #9d5c7a; margin-top: 18px; padding-top: 12px; border-top: 1px solid #fbcfe8; }
+  .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+  .legal-btn { background: none; border: none; color: #831843; font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 2px 4px; }
+  .legal-btn:hover { color: #db2777; }
+  .sep { color: #f472b6; }
+
+  /* 법적 고지 팝업 모달 */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(65, 28, 45, 0.48); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-card { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 18px; max-width: 480px; width: 100%; max-height: 82vh; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(131, 24, 67, 0.24); overflow: hidden; }
+  .modal-hd { background: linear-gradient(135deg, #f472b6, #c084fc); color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; font-weight: 800; }
+  .modal-close { background: rgba(255,255,255,0.24); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .modal-close:hover { background: rgba(255,255,255,0.4); }
+  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 12.5px; color: #411c2d; line-height: 1.65; }
+  .modal-body h4 { font-size: 13px; color: #db2777; margin-top: 12px; margin-bottom: 4px; }
+  .modal-body h4:first-child { margin-top: 0; }
+  .modal-body p { color: #5b2c42; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -143,7 +165,36 @@
     </div>
   </div>
 
-  <div class="footer">DragTalk Language Studio</div>
+  <!-- [향후 광고 삽입 영역] 광고 게재 시 style="display:none;" 제거 후 광고 코드 삽입 -->
+  <div id="adSection" class="ad-zone" style="display:none;">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-box">
+      <!-- 여기에 Google AdSense 또는 배너 코드를 삽입하세요 -->
+    </div>
+  </div>
+
+  <!-- 최하단 푸터 + 법적 고지 팝업 링크 -->
+  <div class="footer">
+    <div>© DragTalk Language Studio</div>
+    <div class="legal-links">
+      <button type="button" class="legal-btn" onclick="openLegalModal('terms')" data-i18n="navTerms">면책 및 이용고지</button>
+      <span class="sep">·</span>
+      <button type="button" class="legal-btn" onclick="openLegalModal('privacy')" data-i18n="navPrivacy">개인정보처리방침</button>
+      <span class="sep">·</span>
+      <button type="button" class="legal-btn" onclick="openLegalModal('contact')" data-i18n="navContact">문의 및 안내</button>
+    </div>
+  </div>
+</div>
+
+<!-- 법적 고지 팝업 모달창 -->
+<div id="legalModal" class="modal-bg" onclick="if(event.target===this) closeLegalModal()">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-hd">
+      <span id="modalTitle">법적 고지사항</span>
+      <button type="button" class="modal-close" onclick="closeLegalModal()" aria-label="Close">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
 </div>
 
 <script>
@@ -177,7 +228,16 @@ const I18N = {
     f3Title: "남·여 목소리 선택 & 미리듣기",
     f3Desc: "원어민 신경망 여성 및 내장 남·여 성우를 미리 듣고 설정합니다.",
     f4Title: "최근 스터디·발음 기록 저장",
-    f4Desc: "발음한 단어와 뜻이 최대 50개까지 자동 기록되어 복습할 수 있습니다."
+    f4Desc: "발음한 단어와 뜻이 최대 50개까지 자동 기록되어 복습할 수 있습니다.",
+    navTerms: "면책 및 이용고지",
+    navPrivacy: "개인정보처리방침",
+    navContact: "문의 및 안내",
+    termsTitle: "면책 조항 및 이용 고지",
+    termsHtml: "<h4>1. 소프트웨어 제공 및 면책 (AS-IS)</h4><p>DragTalk는 개인 언어 학습 보조를 위해 무료로 제공되는 유틸리티('있는 그대로')입니다. 번역 결과의 정확성, 특정 PC 환경에서의 호환성, 외부 번역·음성 API의 일시적 지연이나 중단, 사용 중 발생하는 직·간접적 손해에 대해 개발자는 법적 책임을 지지 않습니다.</p><h4>2. 학습 목적 사용 권장</h4><p>기계 번역 및 음성 합성 특성상 오역이 포함될 수 있으므로 법률·의료·금융 등 중요 문서에는 사용하지 마시고 개인 학습 참고용으로만 활용해 주세요.</p><h4>3. 저작권 및 상표 고지</h4><p>번역 및 재생하는 원문 콘텐츠의 저작권은 원저작자에게 있으며, Windows·Microsoft·Google 등 각 명칭은 해당 권리자의 상표입니다.</p>",
+    privacyTitle: "개인정보처리방침",
+    privacyHtml: "<h4>1. 개발자 서버 미수집 원칙</h4><p>DragTalk는 회원가입을 요구하지 않으며, 사용자가 입력하거나 드래그한 텍스트를 개발자 서버로 별도 수집·보관하지 않습니다. 최근 스터디 기록(최대 50건)은 사용자 본인의 PC 내부에만 저장됩니다.</p><h4>2. 외부 번역·음성 서버 전송 및 주의사항</h4><p>발음 및 번역 생성을 위해 드래그한 텍스트가 외부 공개 번역·TTS 인터페이스(Google, MyMemory 등)로 전송됩니다. <strong>비밀번호, 계좌번호, 주민등록번호 등 민감한 개인정보는 절대 드래그하지 마세요.</strong></p><h4>3. 광고 및 쿠키 안내</h4><p>본 배포 웹페이지는 운영 유지를 위해 향후 Google AdSense 등 제3자 광고 서비스를 게재할 수 있으며, 이 과정에서 맞춤형 광고 제공을 위한 쿠키(Cookie)가 사용될 수 있습니다.</p>",
+    contactTitle: "문의 및 프로그램 관리 안내",
+    contactHtml: "<h4>1. 프로그램 완전 제거 방법</h4><p>함께 제공되는 <strong>드래그톡_DragTalk_제거.bat</strong> 파일을 실행하면 백그라운드 프로세스, 시작프로그램, 바탕화면 아이콘 및 설치 폴더가 PC에서 깨끗하게 삭제됩니다.</p><h4>2. 버그 제보 및 문의</h4><p>프로그램 사용 중 오류 제보나 개선 의견은 배포 저장소의 <strong>GitHub Issues</strong> 게시판 또는 배포자 안내 채널을 통해 남겨주시기 바랍니다.</p>"
   },
   en: {
     pill: "For Windows 10 / 11 · Direct Install Without ZIP",
@@ -208,7 +268,16 @@ const I18N = {
     f3Title: "Male / Female Voice Preview",
     f3Desc: "Preview and choose neural or built-in male/female voices.",
     f4Title: "Recent Study History Log",
-    f4Desc: "Automatically saves up to 50 recent pronunciations for review."
+    f4Desc: "Automatically saves up to 50 recent pronunciations for review.",
+    navTerms: "Disclaimer & Terms",
+    navPrivacy: "Privacy Policy",
+    navContact: "Support & Removal",
+    termsTitle: "Disclaimer & Terms of Use",
+    termsHtml: "<h4>1. Provided 'AS-IS'</h4><p>DragTalk is a free language-learning utility provided 'as-is' without warranties of any kind. The developer is not liable for translation accuracy, third-party API interruptions, or any direct/indirect damages arising from use.</p><h4>2. Educational Use Only</h4><p>Machine translation and TTS may contain inaccuracies. Do not rely on it for legal, medical, or critical documents.</p><h4>3. Trademarks</h4><p>Windows, Microsoft, and Google are trademarks of their respective owners.</p>",
+    privacyTitle: "Privacy Policy",
+    privacyHtml: "<h4>1. No Developer Server Storage</h4><p>DragTalk requires no registration and does not collect or store your text on any developer server. Recent study logs (up to 50 items) remain locally on your PC.</p><h4>2. Third-Party Translation & TTS</h4><p>Selected text is transmitted to external translation/TTS endpoints (such as Google or MyMemory) to generate audio and translations. <strong>Never highlight passwords, financial data, or sensitive personal information.</strong></p><h4>3. Cookies & Advertising</h4><p>This page may display third-party advertisements (such as Google AdSense), which may use cookies to serve relevant ads.</p>",
+    contactTitle: "Support & Clean Removal",
+    contactHtml: "<h4>1. Complete Uninstallation</h4><p>Run <strong>드래그톡_DragTalk_제거.bat</strong> anytime to cleanly remove background tasks, startup entries, desktop shortcuts, and program files.</p><h4>2. Feedback & Issues</h4><p>For bug reports or questions, please visit the project's <strong>GitHub Issues</strong> page.</p>"
   },
   ja: {
     pill: "Windows 10 / 11 専用 · 解凍不要の簡単インストール",
@@ -239,7 +308,16 @@ const I18N = {
     f3Title: "男女ボイス選択＆試聴",
     f3Desc: "自然な女性・男性音声を試聴して自由に設定できます。",
     f4Title: "学習・発音履歴の自動保存",
-    f4Desc: "発音した単語と翻訳を最大50件まで自動記録して復習できます。"
+    f4Desc: "発音した単語と翻訳を最大50件まで自動記録して復習できます。",
+    navTerms: "免責事項・利用規約",
+    navPrivacy: "プライバシーポリシー",
+    navContact: "削除方法・お問い合わせ",
+    termsTitle: "免責事項および利用規約",
+    termsHtml: "<h4>1. 現状有姿（AS-IS）での提供</h4><p>DragTalkは個人学習支援のために無料で提供されるツールです。翻訳の正確性や外部APIの一時停止、利用に伴う損害について開発者は一切の責任を負いません。</p><h4>2. 学習目的での利用</h4><p>機械翻訳の特性上、誤訳が含まれる場合があります。重要書類には使用せず学習参考用としてご利用ください。</p>",
+    privacyTitle: "プライバシーポリシー",
+    privacyHtml: "<h4>1. 開発者サーバーへの非保存</h4><p>選択したテキストを開発者サーバーに収集・保存することはありません。学習履歴（最大50件）はお使いのPC内にのみ保存されます。</p><h4>2. 外部翻訳サーバーへの送信</h4><p>翻訳・音声生成のため選択テキストが外部サービス（Google等）へ送信されます。<strong>パスワードや個人情報などは絶対に選択しないでください。</strong></p><h4>3. 広告とCookie</h4><p>本ページでは運営維持のためGoogle AdSense等の広告を表示する場合があり、Cookieが使用されることがあります。</p>",
+    contactTitle: "アンインストール・お問い合わせ",
+    contactHtml: "<h4>1. 完全削除方法</h4><p><strong>드래그톡_DragTalk_제거.bat</strong>を実行すると、スタートアップ登録や関連ファイルがPCから完全に削除されます。</p><h4>2. お問い合わせ</h4><p>不具合報告は配布元のGitHub Issuesページをご利用ください。</p>"
   },
   zh: {
     pill: "Windows 10 / 11 专用 · 无需解压直接安装",
@@ -270,217 +348,57 @@ const I18N = {
     f3Title: "男/女声选择与试听",
     f3Desc: "试听并选择自然的神经网络女声或系统男女语音。",
     f4Title: "最近学习与发音记录",
-    f4Desc: "自动保存最近50条发音与翻译记录，方便随时复习。"
-  },
-  es: {
-    pill: "Para Windows 10 / 11 · Instalación directa sin ZIP",
-    title: "DragTalk Estudio de Idiomas",
-    subtitle: "Selecciona cualquier texto y haz clic derecho para escuchar la pronunciación nativa con subtítulos.",
-    btnInstall: "⬇ Descargar instalador (.bat)",
-    btnRemove: "Desinstalador (.bat)",
-    sec1Title: "Instala en 5 segundos",
-    inst1: "Haz clic en <strong>[Descargar instalador]</strong> arriba para guardar el archivo.",
-    inst2: "Abre <strong>드래그톡_DragTalk_설치.bat</strong> desde las descargas de tu navegador.",
-    inst3: "Cuando aparezca el icono rosa en el escritorio, ¡ya está listo!",
-    warn: "※ Si el navegador pide confirmar, elige <strong>[Conservar]</strong>. En Windows SmartScreen haz clic en <strong>[Más información] → [Ejecutar]</strong>.",
-    sec2Title: "Guía visual en 3 pasos",
-    step1Title: "Selecciona texto",
-    step1Desc: "Subraya una palabra o frase en la web, barra de direcciones o bloc.",
-    svgRclick: "Clic der.",
-    step2Title: "Clic derecho → Botón rosa",
-    step2Desc: "Pulsa el botón circular rosa que aparece junto al cursor.",
-    svgTag: "ES",
-    svgBubble: "¡Hola! Mucho gusto.",
-    step3Title: "Voz nativa y burbuja de subtítulo",
-    step3Desc: "Reproduce la voz nativa junto con una burbuja traducida.",
-    sec3Title: "Funciones de DragTalk Studio",
-    f1Title: "Interruptor ON / OFF",
-    f1Desc: "Activa o pausa la función cuando quieras desde la esquina superior.",
-    f2Title: "41 idiomas del mundo",
-    f2Desc: "Detecta y traduce automáticamente 41 idiomas en ambos sentidos.",
-    f3Title: "Voces masculina y femenina",
-    f3Desc: "Escucha vistas previas y elige tu voz preferida.",
-    f4Title: "Historial de estudio reciente",
-    f4Desc: "Guarda automáticamente hasta 50 pronunciaciones recientes."
-  },
-  fr: {
-    pill: "Pour Windows 10 / 11 · Installation directe sans ZIP",
-    title: "DragTalk Studio de Langues",
-    subtitle: "Surlignez un texte et faites un clic droit pour écouter la prononciation native avec sous-titres.",
-    btnInstall: "⬇ Télécharger l'installateur (.bat)",
-    btnRemove: "Désinstallateur (.bat)",
-    sec1Title: "Installation en 5 secondes",
-    inst1: "Cliquez sur <strong>[Télécharger l'installateur]</strong> ci-dessus.",
-    inst2: "Lancez <strong>드래그톡_DragTalk_설치.bat</strong> depuis vos téléchargements.",
-    inst3: "Dès que l'icône rose apparaît sur le bureau, c'est prêt !",
-    warn: "※ Cliquez sur <strong>[Conserver]</strong> dans le navigateur, puis <strong>[Informations complémentaires] → [Exécuter]</strong> sur Windows.",
-    sec2Title: "Guide visuel en 3 étapes",
-    step1Title: "Sélectionnez du texte",
-    step1Desc: "Surlignez un mot ou une phrase sur le web ou le bloc-notes.",
-    svgRclick: "Clic droit",
-    step2Title: "Clic droit → Bouton rose",
-    step2Desc: "Cliquez sur le bouton rose qui apparaît près du curseur.",
-    svgTag: "FR",
-    svgBubble: "Bonjour ! Enchanté.",
-    step3Title: "Voix native et bulle de sous-titre",
-    step3Desc: "Écoutez la prononciation native avec la traduction affichée.",
-    sec3Title: "Fonctionnalités du Studio",
-    f1Title: "Interrupteur ON / OFF",
-    f1Desc: "Activez ou mettez en pause l'outil à tout moment.",
-    f2Title: "41 langues prises en charge",
-    f2Desc: "Détection et traduction bidirectionnelle automatique.",
-    f3Title: "Choix de voix homme / femme",
-    f3Desc: "Écoutez un aperçu et choisissez votre voix idéale.",
-    f4Title: "Historique d'apprentissage",
-    f4Desc: "Enregistre jusqu'à 50 prononciations récentes."
-  },
-  de: {
-    pill: "Für Windows 10 / 11 · Direktinstallation ohne ZIP",
-    title: "DragTalk Sprachstudio",
-    subtitle: "Text markieren und rechtsklicken, um muttersprachliche Aussprache mit Untertiteln zu hören.",
-    btnInstall: "⬇ Installer herunterladen (.bat)",
-    btnRemove: "Deinstaller (.bat)",
-    sec1Title: "In 5 Sekunden installieren",
-    inst1: "Klicken Sie oben auf <strong>[Installer herunterladen]</strong>.",
-    inst2: "Starten Sie <strong>드래그톡_DragTalk_설치.bat</strong> aus Ihren Downloads.",
-    inst3: "Sobald das rosa Symbol auf dem Desktop erscheint, ist alles bereit!",
-    warn: "※ Im Browser <strong>[Beibehalten]</strong> und bei Windows SmartScreen <strong>[Weitere Informationen] → [Trotzdem ausführen]</strong> wählen.",
-    sec2Title: "3-Schritte-Bildanleitung",
-    step1Title: "Text markieren",
-    step1Desc: "Markieren Sie ein Wort oder einen Satz im Browser oder Editor.",
-    svgRclick: "Rechtsklick",
-    step2Title: "Rechtsklick → Rosa Button",
-    step2Desc: "Klicken Sie auf den rosa Wellen-Button neben dem Cursor.",
-    svgTag: "DE",
-    svgBubble: "Hallo! Freut mich.",
-    step3Title: "Stimme & Untertitel-Blase",
-    step3Desc: "Spielt die Aussprache zusammen mit der Übersetzung ab.",
-    sec3Title: "DragTalk Studio Funktionen",
-    f1Title: "ON / OFF Schalter",
-    f1Desc: "Funktion jederzeit oben rechts ein- oder ausschalten.",
-    f2Title: "41 Weltsprachen",
-    f2Desc: "Automatische Spracherkennung und Übersetzung in beide Richtungen.",
-    f3Title: "Stimmenauswahl & Vorschau",
-    f3Desc: "Weibliche und männliche Stimmen vorab anhören.",
-    f4Title: "Lernverlauf-Speicher",
-    f4Desc: "Speichert automatisch bis zu 50 letzte Einträge."
-  },
-  vi: {
-    pill: "Dành cho Windows 10 / 11 · Cài đặt trực tiếp không cần giải nén",
-    title: "DragTalk Studio Ngôn Ngữ",
-    subtitle: "Bôi đen văn bản và nhấp chuột phải để nghe phát âm bản xứ kèm phụ đề dịch.",
-    btnInstall: "⬇ Tải bộ cài đặt ngay (.bat)",
-    btnRemove: "Gỡ cài đặt (.bat)",
-    sec1Title: "Cài đặt nhanh trong 5 giây",
-    inst1: "Nhấn nút <strong>[Tải bộ cài đặt ngay]</strong> ở trên để lưu tệp.",
-    inst2: "Mở tệp <strong>드래그톡_DragTalk_설치.bat</strong> trong mục tải xuống.",
-    inst3: "Khi biểu tượng màu hồng xuất hiện trên màn hình chính là hoàn tất!",
-    warn: "※ Nếu trình duyệt hỏi giữ tệp, hãy chọn <strong>[Giữ]</strong>. Trên Windows SmartScreen, nhấn <strong>[Thông tin thêm] → [Vẫn chạy]</strong>.",
-    sec2Title: "Hướng dẫn 3 bước bằng hình ảnh",
-    step1Title: "Bôi đen chữ (hoặc nhấp đúp)",
-    step1Desc: "Chọn từ hoặc câu trên web, thanh địa chỉ hoặc Notepad.",
-    svgRclick: "Chuột phải",
-    step2Title: "Chuột phải → Nhấn nút hồng",
-    step2Desc: "Nhấn vào nút sóng âm màu hồng hiện cạnh con trỏ.",
-    svgTag: "VI",
-    svgBubble: "Xin chào! Rất vui được gặp bạn.",
-    step3Title: "Giọng bản xứ & Bong bóng phụ đề",
-    step3Desc: "Phát âm chuẩn đồng thời hiện bong bóng dịch nghĩa.",
-    sec3Title: "Tính năng tiện ích DragTalk",
-    f1Title: "Công tắc nguồn ON / OFF",
-    f1Desc: "Bật hoặc tạm dừng bất cứ lúc nào ở góc trên bên phải.",
-    f2Title: "Hỗ trợ 41 ngôn ngữ thế giới",
-    f2Desc: "Tự động nhận diện và dịch hai chiều 41 ngôn ngữ.",
-    f3Title: "Chọn giọng Nam / Nữ & Nghe thử",
-    f3Desc: "Nghe thử và chọn giọng đọc tự nhiên yêu thích.",
-    f4Title: "Lưu lịch sử học tập gần đây",
-    f4Desc: "Tự động lưu tối đa 50 từ/câu đã tra để ôn tập."
-  },
-  th: {
-    pill: "สำหรับ Windows 10 / 11 · ติดตั้งทันทีไม่ต้องแตกไฟล์ ZIP",
-    title: "DragTalk สตูดิโอภาษา",
-    subtitle: "ลากคลุมข้อความแล้วคลิกขวา เพื่อฟังเสียงเจ้าของภาษาพร้อมคำแปลแบบป๊อปอัปทันที",
-    btnInstall: "⬇ ดาวน์โหลดตัวติดตั้ง (.bat)",
-    btnRemove: "ตัวถอนการติดตั้ง (.bat)",
-    sec1Title: "ติดตั้งง่ายใน 5 วินาที",
-    inst1: "คลิกปุ่ม <strong>[ดาวน์โหลดตัวติดตั้ง]</strong> ด้านบนเพื่อบันทึกไฟล์",
-    inst2: "เปิดไฟล์ <strong>드래그톡_DragTalk_설치.bat</strong> จากรายการดาวน์โหลด",
-    inst3: "เมื่อไอคอนสีชมพูปรากฏบนหน้าจอเดสก์ท็อปก็พร้อมใช้งานทันที!",
-    warn: "※ หากเบราว์เซอร์แจ้งเตือนให้กด <strong>[เก็บไว้]</strong> และหากขึ้นหน้าต่างป้องกันของ Windows ให้กด <strong>[ข้อมูลเพิ่มเติม] → [เรียกใช้]</strong>",
-    sec2Title: "วิธีใช้งาน 3 ขั้นตอนพร้อมภาพประกอบ",
-    step1Title: "ลากคลุมข้อความ",
-    step1Desc: "เลือกคำหรือประโยคบนเว็บ แถบที่อยู่ หรือ Notepad",
-    svgRclick: "คลิกขวา",
-    step2Title: "คลิกขวา → กดปุ่มสีชมพู",
-    step2Desc: "กดปุ่มคลื่นเสียงสีชมพูที่ปรากฏใกล้เคอร์เซอร์",
-    svgTag: "TH",
-    svgBubble: "สวัสดี ยินดีที่ได้รู้จัก!",
-    step3Title: "เสียงเจ้าของภาษา & คำแปล",
-    step3Desc: "เล่นเสียงอ่านพร้อมแสดงกล่องข้อความคำแปลทันที",
-    sec3Title: "ฟีเจอร์เด่นของ DragTalk Studio",
-    f1Title: "สวิตช์เปิด / ปิด ON / OFF",
-    f1Desc: "เปิดหรือหยุดการทำงานชั่วคราวได้ตลอดเวลาที่มุมขวาบน",
-    f2Title: "รองรับ 41 ภาษาทั่วโลก",
-    f2Desc: "ตรวจจับและแปลภาษาอัตโนมัติแบบสองทางถึง 41 ภาษา",
-    f3Title: "เลือกเสียงชาย / หญิง & ทดลองฟัง",
-    f3Desc: "ทดลองฟังและเลือกเสียงอ่านที่เป็นธรรมชาติได้ตามต้องการ",
-    f4Title: "บันทึกประวัติการเรียนรู้",
-    f4Desc: "บันทึกคำศัพท์และประโยคที่ฟังล่าสุดได้สูงสุด 50 รายการ"
-  },
-  ru: {
-    pill: "Для Windows 10 / 11 · Прямая установка без ZIP",
-    title: "DragTalk Языковая студия",
-    subtitle: "Выделите текст и нажмите правую кнопку мыши, чтобы услышать произношение и увидеть перевод.",
-    btnInstall: "⬇ Скачать установщик (.bat)",
-    btnRemove: "Удаление (.bat)",
-    sec1Title: "Установка за 5 секунд",
-    inst1: "Нажмите <strong>[Скачать установщик]</strong> выше, чтобы сохранить файл.",
-    inst2: "Запустите <strong>드래그톡_DragTalk_설치.bat</strong> из загрузок браузера.",
-    inst3: "Когда на рабочем столе появится розовый значок, программа готова!",
-    warn: "※ В браузере нажмите <strong>[Сохранить]</strong>, а в окне защиты Windows — <strong>[Подробнее] → [Выполнить в любом случае]</strong>.",
-    sec2Title: "Визуальная инструкция в 3 шага",
-    step1Title: "Выделите текст",
-    step1Desc: "Выделите слово или фразу на сайте, в адресной строке или блокноте.",
-    svgRclick: "ПКМ",
-    step2Title: "ПКМ → Розовая кнопка",
-    step2Desc: "Нажмите на розовую кнопку со звуковой волной рядом с курсором.",
-    svgTag: "RU",
-    svgBubble: "Привет! Рад знакомству.",
-    step3Title: "Озвучка и облако субтитров",
-    step3Desc: "Воспроизводит речь носителя вместе с переводом на экране.",
-    sec3Title: "Возможности студии DragTalk",
-    f1Title: "Переключатель ON / OFF",
-    f1Desc: "Включайте или ставьте на паузу в правом верхнем углу окна.",
-    f2Title: "41 язык мира",
-    f2Desc: "Автоматическое определение и двусторонний перевод 41 языка.",
-    f3Title: "Выбор мужского / женского голоса",
-    f3Desc: "Прослушайте и выберите подходящий голос в настройках.",
-    f4Title: "История изучения",
-    f4Desc: "Автоматически сохраняет до 50 последних фраз для повторения."
+    f4Desc: "自动保存最近50条发音与翻译记录，方便随时复习。",
+    navTerms: "免责声明与条款",
+    navPrivacy: "隐私政策",
+    navContact: "卸载与支持",
+    termsTitle: "免责声明与使用条款",
+    termsHtml: "<h4>1. 按现状提供 (AS-IS)</h4><p>DragTalk 是一款免费语言学习辅助工具。开发者不对翻译准确性、第三方接口中断或使用产生的任何损失承担法律责任。</p><h4>2. 仅供学习参考</h4><p>机器翻译可能存在误差，请勿用于重要合同、法律或医疗文件。</p>",
+    privacyTitle: "隐私政策",
+    privacyHtml: "<h4>1. 不上传开发者服务器</h4><p>本工具无需注册，不会将您的文本保存至开发者服务器。学习记录（最多50条）仅保存在您的本地电脑中。</p><h4>2. 第三方接口与安全提示</h4><p>划选的文本会发送至外部翻译与语音服务（如 Google）。<strong>切勿划选密码、银行卡号等敏感个人信息。</strong></p><h4>3. 广告与 Cookie</h4><p>本页面未来可能展示 Google AdSense 等第三方广告，并可能使用 Cookie 提供相关广告。</p>",
+    contactTitle: "完全卸载与反馈",
+    contactHtml: "<h4>1. 彻底卸载</h4><p>运行 <strong>드래그톡_DragTalk_제거.bat</strong> 即可一键清除后台进程、开机自启项及所有本地文件。</p>"
   }
 };
 
+let currentLang = "en";
 function applyLanguage(langCode) {
-  const dict = I18N[langCode] || I18N.en;
-  document.documentElement.lang = langCode;
+  currentLang = I18N[langCode] ? langCode : "en";
+  const dict = I18N[currentLang];
+  document.documentElement.lang = currentLang;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.innerHTML = dict[key];
   });
 }
 
-// 접속자 브라우저 언어 자동 감지 (한국어 외 국가에서 열면 해당 언어로 자동 전환)
+function openLegalModal(type) {
+  const dict = I18N[currentLang] || I18N.en;
+  const titleEl = document.getElementById("modalTitle");
+  const bodyEl  = document.getElementById("modalBody");
+  if (type === "terms") {
+    titleEl.textContent = dict.termsTitle || I18N.en.termsTitle;
+    bodyEl.innerHTML    = dict.termsHtml  || I18N.en.termsHtml;
+  } else if (type === "privacy") {
+    titleEl.textContent = dict.privacyTitle || I18N.en.privacyTitle;
+    bodyEl.innerHTML    = dict.privacyHtml  || I18N.en.privacyHtml;
+  } else {
+    titleEl.textContent = dict.contactTitle || I18N.en.contactTitle;
+    bodyEl.innerHTML    = dict.contactHtml  || I18N.en.contactHtml;
+  }
+  document.getElementById("legalModal").classList.add("open");
+}
+
+function closeLegalModal() {
+  document.getElementById("legalModal").classList.remove("open");
+}
+
+// 접속자 브라우저 언어 자동 감지
 const navLang = (navigator.language || navigator.userLanguage || "ko").toLowerCase();
 let detected = "en";
 if (navLang.startsWith("ko")) detected = "ko";
 else if (navLang.startsWith("ja")) detected = "ja";
 else if (navLang.startsWith("zh")) detected = "zh";
-else if (navLang.startsWith("es")) detected = "es";
-else if (navLang.startsWith("fr")) detected = "fr";
-else if (navLang.startsWith("de")) detected = "de";
-else if (navLang.startsWith("vi")) detected = "vi";
-else if (navLang.startsWith("th")) detected = "th";
-else if (navLang.startsWith("ru")) detected = "ru";
 
 applyLanguage(detected);
 </script>
