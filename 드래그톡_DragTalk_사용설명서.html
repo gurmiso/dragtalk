@@ -1,0 +1,488 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DragTalk Language Studio — Download &amp; Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', sans-serif; }
+  body { background: #fdf2f8; color: #411c2d; padding: 24px 14px; line-height: 1.5; font-size: 13.5px; }
+  .wrap { max-width: 600px; margin: 0 auto; }
+
+  /* 컴팩트 상단 배너 */
+  .hero { position: relative; background: linear-gradient(135deg, #f472b6, #c084fc); color: #fff; border-radius: 20px; padding: 24px 22px; text-align: center; box-shadow: 0 10px 24px rgba(219, 39, 119, 0.18); margin-bottom: 16px; }
+  .pill { display: inline-block; background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.45); padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+  .hero h1 { font-size: 21px; font-weight: 800; margin-bottom: 5px; letter-spacing: -0.3px; }
+  .hero p { font-size: 12.5px; opacity: 0.95; margin-bottom: 16px; }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .dl-btn { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #db2777; font-size: 13.5px; font-weight: 800; padding: 10px 20px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 16px rgba(131, 24, 67, 0.18); transition: transform 0.15s; }
+  .dl-btn:hover { transform: translateY(-2px); background: #fff5f8; }
+  .dl-sub { display: inline-flex; align-items: center; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.45); font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: 12px; text-decoration: none; }
+  .dl-sub:hover { background: rgba(255,255,255,0.3); }
+
+  /* 카드 공통 */
+  .card { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(157, 23, 77, 0.04); }
+  .card-hd { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 800; color: #831843; margin-bottom: 12px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #fce7f3, #f3e8ff); color: #db2777; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* 그림 일러스트 그리드 */
+  .illus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .illus-grid { grid-template-columns: 1fr; } }
+  .illus-box { background: #fff9fb; border: 1px solid #f9a8d4; border-radius: 12px; padding: 11px 10px; text-align: center; }
+  .illus-svg { width: 100%; height: 86px; background: #fff; border: 1px solid #fce7f3; border-radius: 9px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .illus-step { font-size: 11px; font-weight: 800; color: #db2777; margin-bottom: 2px; }
+  .illus-box h3 { font-size: 12.5px; font-weight: 800; color: #411c2d; margin-bottom: 3px; }
+  .illus-box p { font-size: 11.5px; color: #704258; line-height: 1.4; }
+
+  /* 설치 순서 미니 바 */
+  .inst-list { display: grid; gap: 8px; }
+  .inst-item { display: flex; align-items: center; gap: 10px; background: #fff9fb; border: 1px solid #fce7f3; border-radius: 11px; padding: 9px 12px; font-size: 12.5px; }
+  .inst-tag { background: #fce7f3; color: #db2777; font-weight: 800; font-size: 11px; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .warn { background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 9px 12px; font-size: 11.5px; color: #6b21a8; margin-top: 10px; }
+
+  /* 스튜디오 기능 요약 */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 500px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat-box { background: #fff9fb; border: 1px solid #fce7f3; border-radius: 11px; padding: 10px 12px; }
+  .feat-box strong { display: block; font-size: 12.5px; color: #831843; margin-bottom: 2px; }
+  .feat-box span { font-size: 11.5px; color: #704258; }
+
+  .footer { text-align: center; font-size: 11.5px; color: #9d5c7a; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 상단 다운로드 영역 (ZIP 없이 .bat 직접 다운로드 + 브라우저 언어 자동 전환) -->
+  <div class="hero">
+    <div class="pill" data-i18n="pill">Windows 10 / 11 전용 · 압축 해제 없는 바로 설치</div>
+    <h1 data-i18n="title">DragTalk 드래그톡 언어 스튜디오</h1>
+    <p data-i18n="subtitle">글자를 드래그하고 마우스 오른쪽 버튼만 누르면 원어민 발음과 번역 자막이 바로 재생됩니다.</p>
+    <div class="dl-row">
+      <a class="dl-btn" href="./드래그톡_DragTalk_설치.bat" download="드래그톡_DragTalk_설치.bat" data-i18n="btnInstall">⬇ 설치 파일 바로 다운로드 (.bat)</a>
+      <a class="dl-sub" href="./드래그톡_DragTalk_제거.bat" download="드래그톡_DragTalk_제거.bat" data-i18n="btnRemove">제거 파일 (.bat)</a>
+    </div>
+  </div>
+
+  <!-- 1. 설치 그림 가이드 -->
+  <div class="card">
+    <div class="card-hd"><span class="dot">1</span><span data-i18n="sec1Title">클릭 후 5초 만에 설치하는 방법</span></div>
+    <div class="inst-list">
+      <div class="inst-item"><span class="inst-tag">STEP 1</span><span data-i18n="inst1">위 <strong>[설치 파일 바로 다운로드]</strong> 버튼을 눌러 파일을 저장합니다.</span></div>
+      <div class="inst-item"><span class="inst-tag">STEP 2</span><span data-i18n="inst2">브라우저 우측 상단 다운로드 목록에서 <strong>드래그톡_DragTalk_설치.bat</strong>를 클릭해 실행합니다.</span></div>
+      <div class="inst-item"><span class="inst-tag">STEP 3</span><span data-i18n="inst3">바탕화면에 <strong>드래그톡 설정</strong> 핑크 아이콘이 생기면 설치 완료! 바로 사용할 수 있습니다.</span></div>
+    </div>
+    <div class="warn" data-i18n="warn">※ 브라우저에서 "위험할 수 있는 파일" 안내가 뜨면 <strong>[계속]</strong>을, Windows 파란색 보안 창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 누르세요.</div>
+  </div>
+
+  <!-- 2. 그림으로 보는 3단계 사용법 -->
+  <div class="card">
+    <div class="card-hd"><span class="dot">2</span><span data-i18n="sec2Title">그림으로 보는 3단계 사용법</span></div>
+    <div class="illus-grid">
+      <!-- 그림 1: 텍스트 드래그 -->
+      <div class="illus-box">
+        <div class="illus-svg">
+          <svg width="160" height="76" viewBox="0 0 160 76">
+            <rect x="12" y="14" width="136" height="48" rx="8" fill="#fdf2f8" stroke="#fbcfe8"/>
+            <rect x="24" y="27" width="88" height="22" rx="5" fill="#f9a8d4" opacity="0.55"/>
+            <text x="30" y="42" font-size="12" font-weight="bold" fill="#831843">Hello world!</text>
+            <polygon points="112,42 112,57 116,53 120,60 123,58 119,51 124,51" fill="#db2777" stroke="#fff" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="illus-step">STEP 01</div>
+        <h3 data-i18n="step1Title">글자 드래그 (또는 더블클릭)</h3>
+        <p data-i18n="step1Desc">웹·주소창·메모장에서 배울 단어/문장을 드래그합니다.</p>
+      </div>
+
+      <!-- 그림 2: 우클릭 & 핑크 버튼 클릭 -->
+      <div class="illus-box">
+        <div class="illus-svg">
+          <svg width="160" height="76" viewBox="0 0 160 76">
+            <rect x="24" y="14" width="32" height="48" rx="14" fill="#fff" stroke="#f472b6" stroke-width="1.8"/>
+            <path d="M40,14 L40,32 L56,32 A14,14 0 0,0 40,14 Z" fill="#f472b6"/>
+            <line x1="24" y1="32" x2="56" y2="32" stroke="#f472b6" stroke-width="1.4"/>
+            <text x="40" y="71" font-size="9.5" font-weight="bold" fill="#db2777" text-anchor="middle" data-i18n="svgRclick">우클릭</text>
+            <path d="M66,38 L82,38" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="78,34 83,38 78,42" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#c084fc"/></linearGradient></defs>
+            <circle cx="114" cy="38" r="20" fill="url(#g1)" stroke="#fff" stroke-width="2"/>
+            <line x1="108" y1="34" x2="108" y2="42" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="114" y1="30" x2="114" y2="46" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="120" y1="33" x2="120" y2="43" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="illus-step">STEP 02</div>
+        <h3 data-i18n="step2Title">우클릭 → 핑크 버튼 클릭</h3>
+        <p data-i18n="step2Desc">커서 위·아래에 뜨는 핑크 웨이브 버튼을 누릅니다.</p>
+      </div>
+
+      <!-- 그림 3: 원어민 발음 & 자막 말풍선 -->
+      <div class="illus-box">
+        <div class="illus-svg">
+          <svg width="160" height="76" viewBox="0 0 160 76">
+            <rect x="10" y="16" width="140" height="44" rx="12" fill="#fff9fb" stroke="#f9a8d4" stroke-width="1.6"/>
+            <rect x="18" y="28" width="24" height="18" rx="5" fill="#fce7f3"/>
+            <text x="30" y="40" font-size="9.5" font-weight="bold" fill="#db2777" text-anchor="middle" data-i18n="svgTag">KO</text>
+            <text x="48" y="41" font-size="11.5" font-weight="bold" fill="#411c2d" data-i18n="svgBubble">안녕하세요!</text>
+          </svg>
+        </div>
+        <div class="illus-step">STEP 03</div>
+        <h3 data-i18n="step3Title">원어민 음성 &amp; 말풍선 자막</h3>
+        <p data-i18n="step3Desc">원어민 발음과 번역 자막 말풍선이 동시에 나옵니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 스튜디오 주요 기능 한눈에 보기 -->
+  <div class="card">
+    <div class="card-hd"><span class="dot">3</span><span data-i18n="sec3Title">드래그톡 스튜디오 편의 기능</span></div>
+    <div class="feat-grid">
+      <div class="feat-box"><strong data-i18n="f1Title">ON / OFF 알약 전원 스위치</strong><span data-i18n="f1Desc">설정 창 우측 상단 스위치로 언제든 기능을 켜고 끌 수 있습니다.</span></div>
+      <div class="feat-box"><strong data-i18n="f2Title">세계 41개 언어 양방향 지원</strong><span data-i18n="f2Desc">영어·일본어·중국어·스페인어 등 모든 언어를 자동 번역합니다.</span></div>
+      <div class="feat-box"><strong data-i18n="f3Title">남·여 목소리 선택 &amp; 미리듣기</strong><span data-i18n="f3Desc">원어민 신경망 여성 및 내장 남·여 성우를 미리 듣고 설정합니다.</span></div>
+      <div class="feat-box"><strong data-i18n="f4Title">최근 스터디·발음 기록 저장</strong><span data-i18n="f4Desc">발음한 단어와 뜻이 최대 50개까지 자동 기록되어 복습할 수 있습니다.</span></div>
+    </div>
+  </div>
+
+  <div class="footer">DragTalk Language Studio</div>
+</div>
+
+<script>
+const I18N = {
+  ko: {
+    pill: "Windows 10 / 11 전용 · 압축 해제 없는 바로 설치",
+    title: "DragTalk 드래그톡 언어 스튜디오",
+    subtitle: "글자를 드래그하고 마우스 오른쪽 버튼만 누르면 원어민 발음과 번역 자막이 바로 재생됩니다.",
+    btnInstall: "⬇ 설치 파일 바로 다운로드 (.bat)",
+    btnRemove: "제거 파일 (.bat)",
+    sec1Title: "클릭 후 5초 만에 설치하는 방법",
+    inst1: "위 <strong>[설치 파일 바로 다운로드]</strong> 버튼을 눌러 파일을 저장합니다.",
+    inst2: "브라우저 우측 상단 다운로드 목록에서 <strong>드래그톡_DragTalk_설치.bat</strong>를 클릭해 실행합니다.",
+    inst3: "바탕화면에 <strong>드래그톡 설정</strong> 핑크 아이콘이 생기면 설치 완료! 바로 사용할 수 있습니다.",
+    warn: "※ 브라우저에서 \"위험할 수 있는 파일\" 안내가 뜨면 <strong>[계속]</strong>을, Windows 파란색 보안 창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 누르세요.",
+    sec2Title: "그림으로 보는 3단계 사용법",
+    step1Title: "글자 드래그 (또는 더블클릭)",
+    step1Desc: "웹·주소창·메모장에서 배울 단어/문장을 드래그합니다.",
+    svgRclick: "우클릭",
+    step2Title: "우클릭 → 핑크 버튼 클릭",
+    step2Desc: "커서 위·아래에 뜨는 핑크 웨이브 버튼을 누릅니다.",
+    svgTag: "KO",
+    svgBubble: "안녕하세요!",
+    step3Title: "원어민 음성 & 말풍선 자막",
+    step3Desc: "원어민 발음과 번역 자막 말풍선이 동시에 나옵니다.",
+    sec3Title: "드래그톡 스튜디오 편의 기능",
+    f1Title: "ON / OFF 알약 전원 스위치",
+    f1Desc: "설정 창 우측 상단 스위치로 언제든 기능을 켜고 끌 수 있습니다.",
+    f2Title: "세계 41개 언어 양방향 지원",
+    f2Desc: "영어·일본어·중국어·스페인어 등 모든 언어를 자동 번역합니다.",
+    f3Title: "남·여 목소리 선택 & 미리듣기",
+    f3Desc: "원어민 신경망 여성 및 내장 남·여 성우를 미리 듣고 설정합니다.",
+    f4Title: "최근 스터디·발음 기록 저장",
+    f4Desc: "발음한 단어와 뜻이 최대 50개까지 자동 기록되어 복습할 수 있습니다."
+  },
+  en: {
+    pill: "For Windows 10 / 11 · Direct Install Without ZIP",
+    title: "DragTalk Language Studio",
+    subtitle: "Highlight any text and right-click to hear native pronunciation with floating translated subtitles.",
+    btnInstall: "⬇ Download Installer (.bat)",
+    btnRemove: "Uninstaller (.bat)",
+    sec1Title: "Install in 5 Seconds",
+    inst1: "Click the <strong>[Download Installer]</strong> button above to save the file.",
+    inst2: "Open <strong>드래그톡_DragTalk_설치.bat</strong> from your browser downloads.",
+    inst3: "When the pink <strong>DragTalk</strong> icon appears on your desktop, you're ready!",
+    warn: "※ If your browser asks to keep the file, click <strong>[Keep]</strong>. On Windows SmartScreen, click <strong>[More info] → [Run anyway]</strong>.",
+    sec2Title: "3-Step Visual Guide",
+    step1Title: "Select Text (Drag or Double-Click)",
+    step1Desc: "Highlight any word or sentence on the web, address bar, or Notepad.",
+    svgRclick: "Right-Click",
+    step2Title: "Right-Click → Click Pink Button",
+    step2Desc: "Click the floating pink wave icon near your cursor.",
+    svgTag: "EN",
+    svgBubble: "Nice to meet you!",
+    step3Title: "Native Voice & Subtitle Bubble",
+    step3Desc: "Plays native pronunciation along with a translated subtitle bubble.",
+    sec3Title: "DragTalk Studio Features",
+    f1Title: "ON / OFF Pill Power Switch",
+    f1Desc: "Toggle DragTalk on or off anytime from the top-right switch.",
+    f2Title: "41 World Languages Supported",
+    f2Desc: "Automatically detects and translates 41 languages two-way.",
+    f3Title: "Male / Female Voice Preview",
+    f3Desc: "Preview and choose neural or built-in male/female voices.",
+    f4Title: "Recent Study History Log",
+    f4Desc: "Automatically saves up to 50 recent pronunciations for review."
+  },
+  ja: {
+    pill: "Windows 10 / 11 専用 · 解凍不要の簡単インストール",
+    title: "DragTalk 言語スタジオ",
+    subtitle: "文字をドラッグして右クリックするだけで、ネイティブ発音と翻訳字幕がすぐに再生されます。",
+    btnInstall: "⬇ インストーラーをダウンロード (.bat)",
+    btnRemove: "アンインストール (.bat)",
+    sec1Title: "クリック後5秒でインストール",
+    inst1: "上の<strong>[インストーラーをダウンロード]</strong>ボタンを押して保存します。",
+    inst2: "ブラウザのダウンロード一覧から<strong>드래그톡_DragTalk_설치.bat</strong>を実行します。",
+    inst3: "デスクトップにピンクのアイコンが表示されたら完了です！",
+    warn: "※ ブラウザの警告が出たら<strong>[継続]</strong>、Windows保護画面では<strong>[詳細情報] → [実行]</strong>を押してください。",
+    sec2Title: "イラストで見る3ステップ使い方",
+    step1Title: "文字をドラッグ（またはダブルクリック）",
+    step1Desc: "Web・アドレスバー・メモ帳で学びたい単語や文を選択します。",
+    svgRclick: "右クリック",
+    step2Title: "右クリック → ピンクボタンを押す",
+    step2Desc: "カーソル付近に浮かぶピンクの波形ボタンをクリックします。",
+    svgTag: "JA",
+    svgBubble: "こんにちは！",
+    step3Title: "ネイティブ音声＆吹き出し字幕",
+    step3Desc: "ネイティブ発音と同時に翻訳字幕の吹き出しが表示されます。",
+    sec3Title: "DragTalk スタジオの便利機能",
+    f1Title: "ON / OFF 電源スイッチ",
+    f1Desc: "設定画面右上のスイッチでいつでも機能をオン・オフできます。",
+    f2Title: "世界41言語の双方向翻訳",
+    f2Desc: "英語・韓国語・中国語・スペイン語など41言語に自動対応。",
+    f3Title: "男女ボイス選択＆試聴",
+    f3Desc: "自然な女性・男性音声を試聴して自由に設定できます。",
+    f4Title: "学習・発音履歴の自動保存",
+    f4Desc: "発音した単語と翻訳を最大50件まで自動記録して復習できます。"
+  },
+  zh: {
+    pill: "Windows 10 / 11 专用 · 无需解压直接安装",
+    title: "DragTalk 语言工作室",
+    subtitle: "只需划选文字并点击鼠标右键，即可播放母语发音并显示翻译字幕气泡。",
+    btnInstall: "⬇ 立即下载安装程序 (.bat)",
+    btnRemove: "卸载程序 (.bat)",
+    sec1Title: "点击后5秒快速安装",
+    inst1: "点击上方<strong>[立即下载安装程序]</strong>按钮保存文件。",
+    inst2: "在浏览器下载列表中点击运行 <strong>드래그톡_DragTalk_설치.bat</strong>。",
+    inst3: "桌面出现粉色 <strong>DragTalk</strong> 图标即表示安装完成！",
+    warn: "※ 若浏览器提示保留文件请点击<strong>[保留]</strong>；出现 Windows 蓝色保护窗口时请点击<strong>[更多信息] → [仍要运行]</strong>。",
+    sec2Title: "3步图文使用指南",
+    step1Title: "划选文字（或双击单词）",
+    step1Desc: "在网页、地址栏或记事本中划选需要学习的单词或句子。",
+    svgRclick: "右键点击",
+    step2Title: "右键 → 点击粉色声波按钮",
+    step2Desc: "点击光标上方或下方弹出的粉色圆形声波按钮。",
+    svgTag: "ZH",
+    svgBubble: "你好，很高兴认识你！",
+    step3Title: "母语发音与翻译字幕气泡",
+    step3Desc: "播放标准发音的同时显示翻译字幕气泡。",
+    sec3Title: "DragTalk 工作室实用功能",
+    f1Title: "ON / OFF 胶囊电源开关",
+    f1Desc: "随时通过设置窗口右上角开关开启或暂停功能。",
+    f2Title: "支持全球41种语言双向翻译",
+    f2Desc: "自动识别并翻译英语、韩语、日语、西班牙语等41种语言。",
+    f3Title: "男/女声选择与试听",
+    f3Desc: "试听并选择自然的神经网络女声或系统男女语音。",
+    f4Title: "最近学习与发音记录",
+    f4Desc: "自动保存最近50条发音与翻译记录，方便随时复习。"
+  },
+  es: {
+    pill: "Para Windows 10 / 11 · Instalación directa sin ZIP",
+    title: "DragTalk Estudio de Idiomas",
+    subtitle: "Selecciona cualquier texto y haz clic derecho para escuchar la pronunciación nativa con subtítulos.",
+    btnInstall: "⬇ Descargar instalador (.bat)",
+    btnRemove: "Desinstalador (.bat)",
+    sec1Title: "Instala en 5 segundos",
+    inst1: "Haz clic en <strong>[Descargar instalador]</strong> arriba para guardar el archivo.",
+    inst2: "Abre <strong>드래그톡_DragTalk_설치.bat</strong> desde las descargas de tu navegador.",
+    inst3: "Cuando aparezca el icono rosa en el escritorio, ¡ya está listo!",
+    warn: "※ Si el navegador pide confirmar, elige <strong>[Conservar]</strong>. En Windows SmartScreen haz clic en <strong>[Más información] → [Ejecutar]</strong>.",
+    sec2Title: "Guía visual en 3 pasos",
+    step1Title: "Selecciona texto",
+    step1Desc: "Subraya una palabra o frase en la web, barra de direcciones o bloc.",
+    svgRclick: "Clic der.",
+    step2Title: "Clic derecho → Botón rosa",
+    step2Desc: "Pulsa el botón circular rosa que aparece junto al cursor.",
+    svgTag: "ES",
+    svgBubble: "¡Hola! Mucho gusto.",
+    step3Title: "Voz nativa y burbuja de subtítulo",
+    step3Desc: "Reproduce la voz nativa junto con una burbuja traducida.",
+    sec3Title: "Funciones de DragTalk Studio",
+    f1Title: "Interruptor ON / OFF",
+    f1Desc: "Activa o pausa la función cuando quieras desde la esquina superior.",
+    f2Title: "41 idiomas del mundo",
+    f2Desc: "Detecta y traduce automáticamente 41 idiomas en ambos sentidos.",
+    f3Title: "Voces masculina y femenina",
+    f3Desc: "Escucha vistas previas y elige tu voz preferida.",
+    f4Title: "Historial de estudio reciente",
+    f4Desc: "Guarda automáticamente hasta 50 pronunciaciones recientes."
+  },
+  fr: {
+    pill: "Pour Windows 10 / 11 · Installation directe sans ZIP",
+    title: "DragTalk Studio de Langues",
+    subtitle: "Surlignez un texte et faites un clic droit pour écouter la prononciation native avec sous-titres.",
+    btnInstall: "⬇ Télécharger l'installateur (.bat)",
+    btnRemove: "Désinstallateur (.bat)",
+    sec1Title: "Installation en 5 secondes",
+    inst1: "Cliquez sur <strong>[Télécharger l'installateur]</strong> ci-dessus.",
+    inst2: "Lancez <strong>드래그톡_DragTalk_설치.bat</strong> depuis vos téléchargements.",
+    inst3: "Dès que l'icône rose apparaît sur le bureau, c'est prêt !",
+    warn: "※ Cliquez sur <strong>[Conserver]</strong> dans le navigateur, puis <strong>[Informations complémentaires] → [Exécuter]</strong> sur Windows.",
+    sec2Title: "Guide visuel en 3 étapes",
+    step1Title: "Sélectionnez du texte",
+    step1Desc: "Surlignez un mot ou une phrase sur le web ou le bloc-notes.",
+    svgRclick: "Clic droit",
+    step2Title: "Clic droit → Bouton rose",
+    step2Desc: "Cliquez sur le bouton rose qui apparaît près du curseur.",
+    svgTag: "FR",
+    svgBubble: "Bonjour ! Enchanté.",
+    step3Title: "Voix native et bulle de sous-titre",
+    step3Desc: "Écoutez la prononciation native avec la traduction affichée.",
+    sec3Title: "Fonctionnalités du Studio",
+    f1Title: "Interrupteur ON / OFF",
+    f1Desc: "Activez ou mettez en pause l'outil à tout moment.",
+    f2Title: "41 langues prises en charge",
+    f2Desc: "Détection et traduction bidirectionnelle automatique.",
+    f3Title: "Choix de voix homme / femme",
+    f3Desc: "Écoutez un aperçu et choisissez votre voix idéale.",
+    f4Title: "Historique d'apprentissage",
+    f4Desc: "Enregistre jusqu'à 50 prononciations récentes."
+  },
+  de: {
+    pill: "Für Windows 10 / 11 · Direktinstallation ohne ZIP",
+    title: "DragTalk Sprachstudio",
+    subtitle: "Text markieren und rechtsklicken, um muttersprachliche Aussprache mit Untertiteln zu hören.",
+    btnInstall: "⬇ Installer herunterladen (.bat)",
+    btnRemove: "Deinstaller (.bat)",
+    sec1Title: "In 5 Sekunden installieren",
+    inst1: "Klicken Sie oben auf <strong>[Installer herunterladen]</strong>.",
+    inst2: "Starten Sie <strong>드래그톡_DragTalk_설치.bat</strong> aus Ihren Downloads.",
+    inst3: "Sobald das rosa Symbol auf dem Desktop erscheint, ist alles bereit!",
+    warn: "※ Im Browser <strong>[Beibehalten]</strong> und bei Windows SmartScreen <strong>[Weitere Informationen] → [Trotzdem ausführen]</strong> wählen.",
+    sec2Title: "3-Schritte-Bildanleitung",
+    step1Title: "Text markieren",
+    step1Desc: "Markieren Sie ein Wort oder einen Satz im Browser oder Editor.",
+    svgRclick: "Rechtsklick",
+    step2Title: "Rechtsklick → Rosa Button",
+    step2Desc: "Klicken Sie auf den rosa Wellen-Button neben dem Cursor.",
+    svgTag: "DE",
+    svgBubble: "Hallo! Freut mich.",
+    step3Title: "Stimme & Untertitel-Blase",
+    step3Desc: "Spielt die Aussprache zusammen mit der Übersetzung ab.",
+    sec3Title: "DragTalk Studio Funktionen",
+    f1Title: "ON / OFF Schalter",
+    f1Desc: "Funktion jederzeit oben rechts ein- oder ausschalten.",
+    f2Title: "41 Weltsprachen",
+    f2Desc: "Automatische Spracherkennung und Übersetzung in beide Richtungen.",
+    f3Title: "Stimmenauswahl & Vorschau",
+    f3Desc: "Weibliche und männliche Stimmen vorab anhören.",
+    f4Title: "Lernverlauf-Speicher",
+    f4Desc: "Speichert automatisch bis zu 50 letzte Einträge."
+  },
+  vi: {
+    pill: "Dành cho Windows 10 / 11 · Cài đặt trực tiếp không cần giải nén",
+    title: "DragTalk Studio Ngôn Ngữ",
+    subtitle: "Bôi đen văn bản và nhấp chuột phải để nghe phát âm bản xứ kèm phụ đề dịch.",
+    btnInstall: "⬇ Tải bộ cài đặt ngay (.bat)",
+    btnRemove: "Gỡ cài đặt (.bat)",
+    sec1Title: "Cài đặt nhanh trong 5 giây",
+    inst1: "Nhấn nút <strong>[Tải bộ cài đặt ngay]</strong> ở trên để lưu tệp.",
+    inst2: "Mở tệp <strong>드래그톡_DragTalk_설치.bat</strong> trong mục tải xuống.",
+    inst3: "Khi biểu tượng màu hồng xuất hiện trên màn hình chính là hoàn tất!",
+    warn: "※ Nếu trình duyệt hỏi giữ tệp, hãy chọn <strong>[Giữ]</strong>. Trên Windows SmartScreen, nhấn <strong>[Thông tin thêm] → [Vẫn chạy]</strong>.",
+    sec2Title: "Hướng dẫn 3 bước bằng hình ảnh",
+    step1Title: "Bôi đen chữ (hoặc nhấp đúp)",
+    step1Desc: "Chọn từ hoặc câu trên web, thanh địa chỉ hoặc Notepad.",
+    svgRclick: "Chuột phải",
+    step2Title: "Chuột phải → Nhấn nút hồng",
+    step2Desc: "Nhấn vào nút sóng âm màu hồng hiện cạnh con trỏ.",
+    svgTag: "VI",
+    svgBubble: "Xin chào! Rất vui được gặp bạn.",
+    step3Title: "Giọng bản xứ & Bong bóng phụ đề",
+    step3Desc: "Phát âm chuẩn đồng thời hiện bong bóng dịch nghĩa.",
+    sec3Title: "Tính năng tiện ích DragTalk",
+    f1Title: "Công tắc nguồn ON / OFF",
+    f1Desc: "Bật hoặc tạm dừng bất cứ lúc nào ở góc trên bên phải.",
+    f2Title: "Hỗ trợ 41 ngôn ngữ thế giới",
+    f2Desc: "Tự động nhận diện và dịch hai chiều 41 ngôn ngữ.",
+    f3Title: "Chọn giọng Nam / Nữ & Nghe thử",
+    f3Desc: "Nghe thử và chọn giọng đọc tự nhiên yêu thích.",
+    f4Title: "Lưu lịch sử học tập gần đây",
+    f4Desc: "Tự động lưu tối đa 50 từ/câu đã tra để ôn tập."
+  },
+  th: {
+    pill: "สำหรับ Windows 10 / 11 · ติดตั้งทันทีไม่ต้องแตกไฟล์ ZIP",
+    title: "DragTalk สตูดิโอภาษา",
+    subtitle: "ลากคลุมข้อความแล้วคลิกขวา เพื่อฟังเสียงเจ้าของภาษาพร้อมคำแปลแบบป๊อปอัปทันที",
+    btnInstall: "⬇ ดาวน์โหลดตัวติดตั้ง (.bat)",
+    btnRemove: "ตัวถอนการติดตั้ง (.bat)",
+    sec1Title: "ติดตั้งง่ายใน 5 วินาที",
+    inst1: "คลิกปุ่ม <strong>[ดาวน์โหลดตัวติดตั้ง]</strong> ด้านบนเพื่อบันทึกไฟล์",
+    inst2: "เปิดไฟล์ <strong>드래그톡_DragTalk_설치.bat</strong> จากรายการดาวน์โหลด",
+    inst3: "เมื่อไอคอนสีชมพูปรากฏบนหน้าจอเดสก์ท็อปก็พร้อมใช้งานทันที!",
+    warn: "※ หากเบราว์เซอร์แจ้งเตือนให้กด <strong>[เก็บไว้]</strong> และหากขึ้นหน้าต่างป้องกันของ Windows ให้กด <strong>[ข้อมูลเพิ่มเติม] → [เรียกใช้]</strong>",
+    sec2Title: "วิธีใช้งาน 3 ขั้นตอนพร้อมภาพประกอบ",
+    step1Title: "ลากคลุมข้อความ",
+    step1Desc: "เลือกคำหรือประโยคบนเว็บ แถบที่อยู่ หรือ Notepad",
+    svgRclick: "คลิกขวา",
+    step2Title: "คลิกขวา → กดปุ่มสีชมพู",
+    step2Desc: "กดปุ่มคลื่นเสียงสีชมพูที่ปรากฏใกล้เคอร์เซอร์",
+    svgTag: "TH",
+    svgBubble: "สวัสดี ยินดีที่ได้รู้จัก!",
+    step3Title: "เสียงเจ้าของภาษา & คำแปล",
+    step3Desc: "เล่นเสียงอ่านพร้อมแสดงกล่องข้อความคำแปลทันที",
+    sec3Title: "ฟีเจอร์เด่นของ DragTalk Studio",
+    f1Title: "สวิตช์เปิด / ปิด ON / OFF",
+    f1Desc: "เปิดหรือหยุดการทำงานชั่วคราวได้ตลอดเวลาที่มุมขวาบน",
+    f2Title: "รองรับ 41 ภาษาทั่วโลก",
+    f2Desc: "ตรวจจับและแปลภาษาอัตโนมัติแบบสองทางถึง 41 ภาษา",
+    f3Title: "เลือกเสียงชาย / หญิง & ทดลองฟัง",
+    f3Desc: "ทดลองฟังและเลือกเสียงอ่านที่เป็นธรรมชาติได้ตามต้องการ",
+    f4Title: "บันทึกประวัติการเรียนรู้",
+    f4Desc: "บันทึกคำศัพท์และประโยคที่ฟังล่าสุดได้สูงสุด 50 รายการ"
+  },
+  ru: {
+    pill: "Для Windows 10 / 11 · Прямая установка без ZIP",
+    title: "DragTalk Языковая студия",
+    subtitle: "Выделите текст и нажмите правую кнопку мыши, чтобы услышать произношение и увидеть перевод.",
+    btnInstall: "⬇ Скачать установщик (.bat)",
+    btnRemove: "Удаление (.bat)",
+    sec1Title: "Установка за 5 секунд",
+    inst1: "Нажмите <strong>[Скачать установщик]</strong> выше, чтобы сохранить файл.",
+    inst2: "Запустите <strong>드래그톡_DragTalk_설치.bat</strong> из загрузок браузера.",
+    inst3: "Когда на рабочем столе появится розовый значок, программа готова!",
+    warn: "※ В браузере нажмите <strong>[Сохранить]</strong>, а в окне защиты Windows — <strong>[Подробнее] → [Выполнить в любом случае]</strong>.",
+    sec2Title: "Визуальная инструкция в 3 шага",
+    step1Title: "Выделите текст",
+    step1Desc: "Выделите слово или фразу на сайте, в адресной строке или блокноте.",
+    svgRclick: "ПКМ",
+    step2Title: "ПКМ → Розовая кнопка",
+    step2Desc: "Нажмите на розовую кнопку со звуковой волной рядом с курсором.",
+    svgTag: "RU",
+    svgBubble: "Привет! Рад знакомству.",
+    step3Title: "Озвучка и облако субтитров",
+    step3Desc: "Воспроизводит речь носителя вместе с переводом на экране.",
+    sec3Title: "Возможности студии DragTalk",
+    f1Title: "Переключатель ON / OFF",
+    f1Desc: "Включайте или ставьте на паузу в правом верхнем углу окна.",
+    f2Title: "41 язык мира",
+    f2Desc: "Автоматическое определение и двусторонний перевод 41 языка.",
+    f3Title: "Выбор мужского / женского голоса",
+    f3Desc: "Прослушайте и выберите подходящий голос в настройках.",
+    f4Title: "История изучения",
+    f4Desc: "Автоматически сохраняет до 50 последних фраз для повторения."
+  }
+};
+
+function applyLanguage(langCode) {
+  const dict = I18N[langCode] || I18N.en;
+  document.documentElement.lang = langCode;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+}
+
+// 접속자 브라우저 언어 자동 감지 (한국어 외 국가에서 열면 해당 언어로 자동 전환)
+const navLang = (navigator.language || navigator.userLanguage || "ko").toLowerCase();
+let detected = "en";
+if (navLang.startsWith("ko")) detected = "ko";
+else if (navLang.startsWith("ja")) detected = "ja";
+else if (navLang.startsWith("zh")) detected = "zh";
+else if (navLang.startsWith("es")) detected = "es";
+else if (navLang.startsWith("fr")) detected = "fr";
+else if (navLang.startsWith("de")) detected = "de";
+else if (navLang.startsWith("vi")) detected = "vi";
+else if (navLang.startsWith("th")) detected = "th";
+else if (navLang.startsWith("ru")) detected = "ru";
+
+applyLanguage(detected);
+</script>
+</body>
+</html>
